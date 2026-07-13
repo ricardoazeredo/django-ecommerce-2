@@ -14,5 +14,11 @@
             <li>{{ categoria.descricao }}</li>
         {% endfor %}
     </ul>
+    <h2>Produtos</h2>
+    <ul>
+        {% for produto in produtos %}
+            <li>{{ produto.produto }}  - R$ {{ produto.preco }} - {{produto.categoria}} </li>
+        {% endfor %}
+    </ul>
 </body>
 </html>
