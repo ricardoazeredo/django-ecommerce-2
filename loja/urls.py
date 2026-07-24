@@ -1,0 +1,11 @@
+# loja/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home_produtos, name='home_produtos'),
+    path('entrar/', views.login_cliente, name='login_cliente'),
+    path('sair/', views.logout_cliente, name='logout_cliente'),
+    path('painel-vendas/', views.painel_financeiro, name='painel_financeiro'),
+    path('restrito/', views.acesso_negado, name='acesso_negado'),
+]

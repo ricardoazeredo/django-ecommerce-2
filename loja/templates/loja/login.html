@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Entrar na Minha Loja{% endblock %}
+{% block content %}
+
+<div class="login-container">
+    <h2>Acessar sua Conta</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Renderização manual do formulário com estilos personalizados -->
+        {% for field in form %}
+            <div class="login-container">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <span style="color: red;">{{ field.errors|striptags }}</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-success">Fazer Login</button>
+    </form>
+</div>
+
+{% endblock %}

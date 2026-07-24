@@ -1,0 +1,27 @@
+<!-- templates/loja/home.html -->
+{% extends 'base.html' %}
+{% block title %}Home Loja{% endblock %}
+
+    <!-- <header style="display: flex; justify-content: space-between; padding: 20px; background-color: #f8f9fa;">
+        <h1>🛒 DevShop</h1>
+        <div>
+            
+        </div>
+    </header> -->
+{% block content %}
+    <main style="padding: 40px; text-align: center;">
+        <h2>Nossos Produtos</h2>
+        <div style="border: 1px solid #ccc; display: inline-block; padding: 20px;">
+            <h3>Notebook Gamer Ultra</h3>
+            <p>R$ 5.499,00</p>
+            
+            {% if user.is_authenticated %}
+                <button style="background-color: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer;">
+                    Adicionar ao Carrinho 🛍️
+                </button>
+            {% else %}
+                <p><em><a href="{% url 'login_cliente' %}">Faça login</a> para comprar este produto.</em></p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}

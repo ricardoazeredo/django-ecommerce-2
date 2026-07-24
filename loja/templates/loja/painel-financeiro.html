@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Painel Financeiro{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div class="mb-4">
+        <h2>Painel Financeiro</h2>
+        <p class="text-muted">Resumo financeiro da loja.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Vendas do mês</h5>
+                    <p class="display-6 mb-0">R$ 12.450,00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Pedidos pagos</h5>
+                    <p class="display-6 mb-0">38</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Ticket médio</h5>
+                    <p class="display-6 mb-0">R$ 327,63</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Últimas movimentações</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Status</th>
+                            <th class="text-end">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>16/07/2026</td>
+                            <td>Pedido #1024</td>
+                            <td><span class="badge bg-success">Pago</span></td>
+                            <td class="text-end">R$ 549,90</td>
+                        </tr>
+                        <tr>
+                            <td>15/07/2026</td>
+                            <td>Pedido #1023</td>
+                            <td><span class="badge bg-warning text-dark">Pendente</span></td>
+                            <td class="text-end">R$ 219,90</td>
+                        </tr>
+                        <tr>
+                            <td>14/07/2026</td>
+                            <td>Pedido #1022</td>
+                            <td><span class="badge bg-success">Pago</span></td>
+                            <td class="text-end">R$ 899,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

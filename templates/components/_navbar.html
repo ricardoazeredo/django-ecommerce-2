@@ -4,7 +4,19 @@
         <ul class="menu">
             <li><a href="{% url 'home' %}">Início</a></li>
             <li><a href="{% url 'clientes' %}">Clientes</a></li>
-            
+            <!-- <li><a href="{% url 'login_cliente' %}">Login</a></li> -->
+            {% if user.is_authenticated %}
+                <span>Olá, <strong>{{ user.username }}</strong>!</span> | 
+                
+                <!-- Condicional de Permissão no Template -->
+                {% if perms.loja.view_relatorio_vendas %}
+                    <a href="{% url 'painel_financeiro' %}" style="color: red;">Acessar Painel Financeiro 📊</a> |
+                {% endif %}
+                
+                <a href="{% url 'logout_cliente' %}">Sair</a>
+            {% else %}
+                <a href="{% url 'login_cliente' %}">Fazer Login</a>
+            {% endif %}
         </ul>
     </nav>
 </header>
