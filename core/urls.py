@@ -24,7 +24,6 @@ urlpatterns = [
     path('categorias/', include('categorias.urls')),
     path('clientes/', include('clientes.urls')),
     path('', include('loja.urls'))
-    
 ]
 
 # urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

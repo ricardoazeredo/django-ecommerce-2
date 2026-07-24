@@ -31,7 +31,7 @@ html, body {
 }
 .menu li a{
     color: #fff;
-    font-weight: bold;
+    font-weight: bold;    
     text-decoration: none;
     
 }
@@ -43,6 +43,13 @@ main {
 .input-controle { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
 .btn-entrar { background-color: #28a745; color: white; padding: 10px; width: 100%; border: none; cursor: pointer; }
 
-.header-loja{
-    
+.menu-link {
+    color: #fff !important;
+    font-weight: bold;    
+    text-decoration: none;
+    margin-left: .5rem;
+}
+
+.menu-usuario{
+    font-style: italic;
 }
