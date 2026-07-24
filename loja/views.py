@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required, permission_required
 from .forms import FormularioLoginCliente
+from categorias.models import Produto
 
 def login_cliente(request):
     # Se o usuário já estiver logado, redireciona para a home
@@ -34,7 +35,8 @@ def logout_cliente(request):
 
 # Página simples de produtos (Acesso Público)
 def home_produtos(request):
-    return render(request, 'loja/home.html')
+    produtos = Produto.objects.all()
+    return render(request, 'loja/home.html', {'produtos': produtos})
 
 # View Restrita: Exige login E a permissão de visualizar relatórios de vendas
 # Se não estiver logado -> vai para a tela de login

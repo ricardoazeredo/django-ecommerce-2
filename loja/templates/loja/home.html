@@ -9,19 +9,29 @@
         </div>
     </header> -->
 {% block content %}
-    <main style="padding: 40px; text-align: center;">
-        <h2>Nossos Produtos</h2>
-        <div style="border: 1px solid #ccc; display: inline-block; padding: 20px;">
-            <h3>Notebook Gamer Ultra</h3>
-            <p>R$ 5.499,00</p>
+    <section>
+        <h1>Loja</h1>
+    </section>
+    <section>
+        <h2>Produtos</h2>
+        <table class="table">
+            <tr>
+                <th>Produto</th>
+                <th>Valor</th>
+                <th>Categoria</th>
+            </tr>
             
-            {% if user.is_authenticated %}
-                <button style="background-color: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer;">
-                    Adicionar ao Carrinho 🛍️
-                </button>
-            {% else %}
-                <p><em><a href="{% url 'login_cliente' %}">Faça login</a> para comprar este produto.</em></p>
-            {% endif %}
-        </div>
-    </main>
+            {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.produto }}</td> 
+                    <td>R$ {{ produto.preco }}</td>
+                    <td> {{produto.categoria}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section>
+        <button id="btn-alerta" class="btn btn-primary">Testar javascript</button>
+    </section>
 {% endblock %}
