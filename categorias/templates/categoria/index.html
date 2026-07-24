@@ -6,12 +6,20 @@
    
     <section>
         <h2>Categorias</h2>
-        <ul>
+        <table class="table">
+            <tr>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                
+            </tr>
+
             {% for categoria in categorias %}
-                <li>{{ categoria.categoria }}</li>
-                <li>{{ categoria.descricao }}</li>
+                <tr>
+                    <td>{{ categoria.categoria }}</td>
+                    <td>{{ categoria.descricao }}</td>
+                </tr>
             {% endfor %}
-        </ul>
+        </table>
     </section>
     
     

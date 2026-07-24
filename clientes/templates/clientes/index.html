@@ -5,13 +5,21 @@
 {% block content %}
     
     <h2>Clientes</h2>
-    <div>
+    <table class="table">
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Contato</th>
+            <th>Endereço</th>
+        </tr>
         {% for cliente in clientes %}
-            <h4>{{ cliente.nome }}</h4>
-            <p>{{ cliente.email }}</p>
-            <p>{{ cliente.telefone }}</p>
-            <p>{{ cliente.endereco }}</p>
+            <tr>
+                <td>{{ cliente.nome }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.telefone }}</td>
+                <td>{{ cliente.endereco }}</td>
+            </tr>
         {% endfor %}
-    </div>
+    </table>
     
 {% endblock %}
