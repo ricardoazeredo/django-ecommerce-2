@@ -16,6 +16,7 @@
         <h2>Produtos</h2>
         <table class="table">
             <tr>
+                <th>Imagens</th>
                 <th>Produto</th>
                 <th>Valor</th>
                 <th>Categoria</th>
@@ -23,6 +24,11 @@
             
             {% for produto in produtos %}
                 <tr>
+                    {% if produto.imagem %}
+                        <td><img src="{{ produto.imagem.url }}" with="100" height="80"></td> 
+                    {% else %}
+                        <td>Sem imagem</td>    
+                    {% endif %}    
                     <td>{{ produto.produto }}</td> 
                     <td>R$ {{ produto.preco }}</td>
                     <td> {{produto.categoria}}</td>
@@ -30,6 +36,36 @@
             {% endfor %}
         </table>
     </section>
+    
+    <section>
+        <h2>Tecnologia</h2>
+        <table class="table">
+            <tr>                
+                <th>Categoria</th>
+            </tr>
+            
+            {% for item in tecnologias %}
+                <tr>                    
+                    <td> {{item.categoria}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </section>
+    <section>
+        <h2>Clientes</h2>
+        <table class="table">
+            <tr>                
+                <th>Clientes</th>
+            </tr>
+            
+            {% for item in clientes %}
+                <tr>                    
+                    <td> {{item.categoria}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </section>
+    
 
     <section>
         <button id="btn-alerta" class="btn btn-primary">Testar javascript</button>

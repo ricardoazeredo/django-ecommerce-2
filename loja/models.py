@@ -10,3 +10,4 @@ class RelatorioVendas(models.Model):
         permissions = [
             ("view_relatorio_vendas", "Pode visualizar o faturamento e relatórios financeiros"),
         ]
+
