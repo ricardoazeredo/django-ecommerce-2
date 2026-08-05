@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const saiuPelaJanela = !e.relatedTarget && !e.toElement;
         const saiuPeloTopo = e.clientY <= 200;
         const vinhaSubindo = ultimaPosicaoY > e.clientY
-        console.log(`saiuPelaJanela: ${saiuPelaJanela} - saiuPeloTopo: ${saiuPeloTopo} - vinhaSubindo: ${vinhaSubindo} - popDisparado: ${popupDisparado}`)
+        // console.log(`saiuPelaJanela: ${saiuPelaJanela} - saiuPeloTopo: ${saiuPeloTopo} - vinhaSubindo: ${vinhaSubindo} - popDisparado: ${popupDisparado}`)
 
         if(saiuPelaJanela && saiuPeloTopo && vinhaSubindo && !popupDisparado) {
             modal.show()
