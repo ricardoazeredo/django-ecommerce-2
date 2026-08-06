@@ -8,3 +8,9 @@ class Cliente(models.Model):
 
     def __str__(self):
         return self.nome
+    
+    class Meta:
+        # Definindo uma permissão personalizada
+        permissions = [
+            ("clientes_view", "Pode visualizar a lista de clientes"),
+        ]
