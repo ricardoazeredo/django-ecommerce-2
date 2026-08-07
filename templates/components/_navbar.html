@@ -4,11 +4,10 @@
         <ul class="menu">
             <li><a href="{% url 'home_produtos' %}">Loja</a></li>
             <li><a href="{% url 'categorias' %}">Categorias</a></li>
-            <li><a href="{% url 'clientes' %}">Clientes</a></li>
-            {% if user.is_authenticated %}
-            <!-- Condicional de Permissão no Template -->
-            {% if perms.loja.view_relatorio_vendas %}
-                <a class="menu-link" href="{% url 'painel_financeiro' %}">Painel Financeiro</a> 
+            {% if  user.is_authenticated %}
+                {% if perms.cliente.cliente_view %}
+                <li><a href="{% url 'clientes' %}">Clientes</a></li>
+                {% endif %}
             {% endif %}
             <!-- Passo 1: mostra o menu de produtos apenas para usuários com permissão nativa view_produto. -->
             {% if perms.categorias.view_produto %}
@@ -16,10 +15,10 @@
                 <a class="menu-link" href="{% url 'produto_list' %}">Gerenciar Produtos</a>
             {% endif %}
 
-                <span class="menu-usuario menu-link">Olá, <strong>{{ user.username }}</strong>!</span>  
-                
-                <a class="menu-link" href="{% url 'logout_cliente' %}">Sair</a>
-            {% else %}
+                    <span class="menu-usuario menu-link">Olá, <strong>{{ user.username }}</strong>!</span>  
+                    
+                    <a class="menu-link" href="{% url 'logout_cliente' %}">Sair</a>
+                {% else %}
                 <a class="menu-link" href="{% url 'login_cliente' %}">Fazer Login</a>
             {% endif %}
         </ul>
