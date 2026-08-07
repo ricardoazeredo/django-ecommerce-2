@@ -20,6 +20,9 @@
                 <th>Produto</th>
                 <th>Valor</th>
                 <th>Categoria</th>
+                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
+                    <th>Ações</th>
+                {% endif %}
             </tr>
             
             {% for produto in produtos %}
@@ -32,6 +35,18 @@
                     <td>{{ produto.produto }}</td> 
                     <td>R$ {{ produto.preco }}</td>
                     <td> {{produto.categoria}}</td>
+                    {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
+                        <td>
+                            <!-- Exibe o botão Editar apenas para usuários com permissão change_produto. -->
+                            {% if perms.categorias.change_produto %}
+                                <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
+                            {% endif %}
+                            <!-- Exibe o botão Excluir apenas para usuários com permissão delete_produto. -->
+                            {% if perms.categorias.delete_produto %}
+                                <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+                            {% endif %}
+                        </td>
+                    {% endif %}
                 </tr>
             {% endfor %}
         </table>
@@ -41,14 +56,39 @@
         <h2>Tecnologia</h2>
         <table class="table">
             <tr>                
-                <th>Categoria</th>
+                <th>Produto</th>
+                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
+                    <th>Ações</th>
+                {% endif %}
             </tr>
             
-            {% for item in tecnologias %}
-                <tr>                    
-                    <td> {{item.categoria}}</td>
-                </tr>
-            {% endfor %}
+            {% for produto in tecnologias %}
+            <tr>
+                <td>
+                    {% if produto.imagem %}
+                        <img src="{{ produto.imagem.url }}" width="80" height="60">
+                    {% endif %}
+
+                    {{ produto.produto }} - R$ {{ produto.preco }}
+                </td>
+                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
+                    <td>
+                        <!-- Exibe o botão Editar apenas para gerente e superusuário. -->
+                        {% if perms.categorias.change_produto %}
+                            <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
+                        {% endif %}
+                        <!-- Exibe o botão Excluir apenas para gerente e superusuário. -->
+                        {% if perms.categorias.delete_produto %}
+                            <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+                        {% endif %}
+                    </td>
+                {% endif %}
+            </tr>    
+        {% empty %}
+        <tr>
+            <td {% if perms.categorias.change_produto or perms.categorias.delete_produto %}colspan="2"{% endif %}>Nenhum produto da categoria tecnologia encontrado.</td>
+        </tr>
+        {% endfor %}
         </table>
     </section>
     <section>

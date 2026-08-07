@@ -15,9 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-from django.urls import path
-from categorias import views
+from django.urls import path  # Passo 1: importa o helper nativo para declarar rotas.
 
-urlpatterns = [    
-    path('', views.home, name='categorias'),
+from categorias import views  # Passo 2: importa as views do app categorias.
+
+
+urlpatterns = [  # Passo 3: lista todas as URLs do app categorias.
+    path("", views.home, name="categorias"),  # Passo 4: mantém a listagem pública de categorias.
 ]

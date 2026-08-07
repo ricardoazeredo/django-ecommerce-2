@@ -8,4 +8,8 @@ urlpatterns = [
     path('sair/', views.logout_cliente, name='logout_cliente'),
     path('painel-vendas/', views.painel_financeiro, name='painel_financeiro'),
     path('restrito/', views.acesso_negado, name='acesso_negado'),
+    path('produtos/', views.ProdutoListView.as_view(), name='produto_list'),
+    path('produtos/novo/', views.ProdutoCreateView.as_view(), name='produto_create'),
+    path('produtos/<int:pk>/editar/', views.ProdutoUpdateView.as_view(), name='produto_update'),
+    path('produtos/<int:pk>/excluir/', views.ProdutoDeleteView.as_view(), name='produto_delete'),
 ]

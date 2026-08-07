@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<!-- Passo 1: esta página lista os produtos dentro do CRUD protegido por login e permissão no app loja. -->
+<section class="mt-4">
+    <!-- Passo 2: o título identifica a área administrativa de produtos. -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- Passo 3: o h1 mostra a finalidade da tela. -->
+        <h1>Produtos</h1>
+        <!-- Passo 4: o botão de cadastro aparece para atendente, gerente e superusuário. -->
+        {% if perms.categorias.add_produto %}
+            <!-- Passo 5: a URL produto_create abre o formulário nativo de criação. -->
+            <a class="btn btn-primary" href="{% url 'produto_create' %}">Cadastrar produto</a>
+        {% endif %}
+    </div>
+
+    <!-- Passo 6: a tabela organiza os registros existentes do modelo Produto. -->
+    <table class="table table-striped align-middle">
+        <!-- Passo 7: o cabeçalho define as colunas visíveis. -->
+        <thead>
+            <tr>
+                <th>Imagem</th>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <!-- Passo 8: o corpo percorre todos os produtos enviados pela ListView. -->
+        <tbody>
+            {% for produto in produtos %}
+                <!-- Passo 9: cada linha representa um produto cadastrado. -->
+                <tr>
+                    <!-- Passo 10: exibe a imagem quando ela existe. -->
+                    <td>
+                        {% if produto.imagem %}
+                            <img src="{{ produto.imagem.url }}" alt="{{ produto.produto }}" width="100" height="80">
+                        {% else %}
+                            Sem imagem
+                        {% endif %}
+                    </td>
+                    <!-- Passo 11: exibe o nome do produto. -->
+                    <td>{{ produto.produto }}</td>
+                    <!-- Passo 12: exibe o preço formatado com prefixo em reais. -->
+                    <td>R$ {{ produto.preco }}</td>
+                    <!-- Passo 13: exibe a categoria vinculada pela ForeignKey. -->
+                    <td>{{ produto.categoria }}</td>
+                    <!-- Passo 14: exibe ações conforme permissões do usuário logado. -->
+                    <td>
+                        {% if perms.categorias.change_produto %}
+                            <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
+                        {% endif %}
+                        {% if perms.categorias.delete_produto %}
+                            <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <!-- Passo 15: mostra uma mensagem quando ainda não existem produtos. -->
+                <tr>
+                    <td colspan="5">Nenhum produto cadastrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

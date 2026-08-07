@@ -1,8 +1,11 @@
 # loja/views.py
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required, permission_required
-from .forms import FormularioLoginCliente
+from .forms import FormularioLoginCliente, ProdutoForm
 from categorias.models import Produto, Categoria
 from clientes.models import Cliente
 
@@ -36,13 +39,18 @@ def logout_cliente(request):
 
 # Página simples de produtos (Acesso Público)
 def home_produtos(request):
+    categoria_nome = 'tecnologia'
     produtos = Produto.objects.all()
-    produtos_tecnologias = Categoria.objects.all()
+    # O erro acontecia porque Produto.categoria é uma ForeignKey para Categoria,
+    # e o modelo Categoria não possui o campo "nome"; o campo correto é "categoria".
+    # Por isso o filtro precisa atravessar a ForeignKey e comparar Categoria.categoria.
+    produtos_tecnologias = produtos.filter(categoria__categoria__iexact=categoria_nome)
+    print(produtos_tecnologias)
     clientes = Cliente.objects.all()
     contexto = {
-        'produtos': produtos, 
+        'produtos': produtos,
         'tecnologias': produtos_tecnologias,
-        'clientes':  clientes   
+        'clientes': clientes
     }
 
     return render(request, 'loja/home.html', contexto)
@@ -56,4 +64,44 @@ def painel_financeiro(request):
     return render(request, 'loja/painel-financeiro.html')
 
 def acesso_negado(request):
-    return render(request, 'loja/acesso_negado.html')
+    return render(request, 'acesso_negado.html')
+
+
+class ProdutoPermissaoMixin(LoginRequiredMixin, PermissionRequiredMixin):  # Passo 1: centraliza a regra de login e permissão do CRUD no app loja.
+    login_url = "login_cliente"  # Passo 2: envia usuários anônimos para a tela de login do projeto.
+    raise_exception = False  # Passo 3: permite tratar falta de permissão sem mostrar erro técnico.
+
+    def handle_no_permission(self):  # Passo 4: controla o destino quando o usuário não pode acessar a tela.
+        if self.request.user.is_authenticated:  # Passo 5: identifica usuários logados que não têm a permissão exigida.
+            return redirect("acesso_negado")  # Passo 6: envia cliente ou outro usuário sem permissão para a página amigável.
+        return super().handle_no_permission()  # Passo 7: usuários anônimos continuam indo para o login com parâmetro next.
+
+
+class ProdutoListView(ProdutoPermissaoMixin, ListView):  # Passo 8: cria a tela nativa de listagem protegida do CRUD.
+    model = Produto  # Passo 9: define que a listagem usa o modelo Produto.
+    template_name = "loja/produto_list.html"  # Passo 10: define o template usado pela listagem dentro do app loja.
+    context_object_name = "produtos"  # Passo 11: define o nome da variável enviada ao template.
+    permission_required = "categorias.view_produto"  # Passo 12: exige permissão nativa do modelo Produto.
+
+
+class ProdutoCreateView(ProdutoPermissaoMixin, CreateView):  # Passo 13: cria a tela nativa de cadastro de produto.
+    model = Produto  # Passo 14: define o modelo que será cadastrado.
+    form_class = ProdutoForm  # Passo 15: usa o formulário criado em loja/forms.py.
+    template_name = "loja/produto_form.html"  # Passo 16: define o template do formulário dentro do app loja.
+    permission_required = "categorias.add_produto"  # Passo 17: permite cadastro para atendente, gerente e superusuário.
+    success_url = reverse_lazy("produto_list")  # Passo 18: após salvar, volta para a lista de produtos.
+
+
+class ProdutoUpdateView(ProdutoPermissaoMixin, UpdateView):  # Passo 19: cria a tela nativa de atualização de produto.
+    model = Produto  # Passo 20: define o modelo que será atualizado.
+    form_class = ProdutoForm  # Passo 21: reaproveita o mesmo formulário do cadastro.
+    template_name = "loja/produto_form.html"  # Passo 22: usa o mesmo template para criar e editar.
+    permission_required = "categorias.change_produto"  # Passo 23: permite edição apenas para gerente e superusuário.
+    success_url = reverse_lazy("produto_list")  # Passo 24: após atualizar, volta para a lista.
+
+
+class ProdutoDeleteView(ProdutoPermissaoMixin, DeleteView):  # Passo 25: cria a tela nativa de exclusão de produto.
+    model = Produto  # Passo 26: define o modelo que será excluído.
+    template_name = "loja/produto_confirm_delete.html"  # Passo 27: define o template de confirmação dentro do app loja.
+    permission_required = "categorias.delete_produto"  # Passo 28: permite exclusão apenas para gerente e superusuário.
+    success_url = reverse_lazy("produto_list")  # Passo 29: após excluir, volta para a lista.

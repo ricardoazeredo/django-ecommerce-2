@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Produto{% endblock %}
+
+{% block content %}
+<!-- Passo 1: esta página do app loja confirma a exclusão para evitar remoção acidental. -->
+<section class="mt-4">
+    <!-- Passo 2: o título deixa claro que a ação é destrutiva. -->
+    <h1>Excluir produto</h1>
+    <!-- Passo 3: a mensagem mostra qual produto será removido. -->
+    <p>Tem certeza que deseja excluir o produto <strong>{{ object.produto }}</strong>?</p>
+    <!-- Passo 4: o formulário POST executa a DeleteView nativa do Django. -->
+    <form method="post">
+        <!-- Passo 5: csrf_token protege a exclusão contra requisições falsas. -->
+        {% csrf_token %}
+        <!-- Passo 6: o botão confirma a exclusão se o usuário tiver permissão delete_produto. -->
+        <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+        <!-- Passo 7: o link cancelar volta para a lista sem excluir nada. -->
+        <a class="btn btn-secondary" href="{% url 'produto_list' %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

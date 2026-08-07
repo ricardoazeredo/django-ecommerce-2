@@ -10,6 +10,11 @@
             {% if perms.loja.view_relatorio_vendas %}
                 <a class="menu-link" href="{% url 'painel_financeiro' %}">Painel Financeiro</a> 
             {% endif %}
+            <!-- Passo 1: mostra o menu de produtos apenas para usuários com permissão nativa view_produto. -->
+            {% if perms.categorias.view_produto %}
+                <!-- Passo 2: envia atendente, gerente e superusuário para o CRUD nativo de produtos. -->
+                <a class="menu-link" href="{% url 'produto_list' %}">Gerenciar Produtos</a>
+            {% endif %}
 
                 <span class="menu-usuario menu-link">Olá, <strong>{{ user.username }}</strong>!</span>  
                 
