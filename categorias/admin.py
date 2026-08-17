@@ -8,3 +8,5 @@ class CategoriaAdmin(admin.ModelAdmin):
 @admin.register(Produto)
 class ProdutoAdmin(admin.ModelAdmin):
     list_display = ['produto', 'preco', 'categoria']
+    list_filter = ('preco',)    # Filtro lateral
+    search_fields = ('nome',)   # Barra de pesquisa
