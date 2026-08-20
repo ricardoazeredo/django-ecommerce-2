@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhe do Carrinho{% endblock %}
+
+{% block content %}
+    <h1>Detalhe do Carrinho</h1>
+
+    {% if produtos_carrinho %}
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Preço</th>
+                    <th>Subtotal</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in produtos_carrinho %}
+                    <tr>
+                        <td>{{ item.produto.produto }}</td>
+                        <td>{{ item.quantidade }}</td>
+                        <td>R$ {{ item.preco|floatformat:2 }}</td>
+                        <td>R$ {{ item.subtotal|floatformat:2 }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-danger" href="{% url 'remover_carrinho' item.produto.id %}">
+                                Remover
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p>Total de Itens: {{ carrinho_items_count|default:0 }}</p>
+        <p>Total: R$ {{ total|floatformat:2 }}</p>
+
+        <a class="btn btn-primary" href="{% url 'checkout' %}">
+            Ir para checkout
+        </a>
+    {% else %}
+        <p>Seu carrinho está vazio.</p>
+    {% endif %}
+{% endblock %}

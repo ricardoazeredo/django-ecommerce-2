@@ -12,4 +12,7 @@ urlpatterns = [
     path('produtos/novo/', views.ProdutoCreateView.as_view(), name='produto_create'),
     path('produtos/<int:pk>/editar/', views.ProdutoUpdateView.as_view(), name='produto_update'),
     path('produtos/<int:pk>/excluir/', views.ProdutoDeleteView.as_view(), name='produto_delete'),
+    path('carrinho/', views.detalhe_carrinho, name='detalhe_carrinho'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('checkout/complete/', views.checkout_complete, name='checkout_complete'),
 ]

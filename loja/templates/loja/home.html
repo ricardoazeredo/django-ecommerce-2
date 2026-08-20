@@ -14,9 +14,7 @@
                 <th>Produto</th>
                 <th>Valor</th>
                 <th>Categoria</th>
-                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
-                    <th>Ações</th>
-                {% endif %}
+                <th>Ações</th>
             </tr>
             
             {% for produto in produtos %}
@@ -29,18 +27,19 @@
                     <td>{{ produto.produto }}</td> 
                     <td>R$ {{ produto.preco }}</td>
                     <td> {{produto.categoria}}</td>
-                    {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
-                        <td>
-                            <!-- Exibe o botão Editar apenas para usuários com permissão change_produto. -->
-                            {% if perms.categorias.change_produto %}
-                                <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
-                            {% endif %}
-                            <!-- Exibe o botão Excluir apenas para usuários com permissão delete_produto. -->
-                            {% if perms.categorias.delete_produto %}
-                                <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
-                            {% endif %}
-                        </td>
-                    {% endif %}
+                    <td>
+                        <a class="btn btn-sm btn-success" href="{% url 'cart_add' produto.id %}">
+                            Adicionar ao carrinho
+                        </a>
+                        <!-- Exibe o botão Editar apenas para usuários com permissão change_produto. -->
+                        {% if perms.categorias.change_produto %}
+                            <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
+                        {% endif %}
+                        <!-- Exibe o botão Excluir apenas para usuários com permissão delete_produto. -->
+                        {% if perms.categorias.delete_produto %}
+                            <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+                        {% endif %}
+                    </td>
                 </tr>
             {% endfor %}
         </table>
@@ -51,9 +50,7 @@
         <table class="table">
             <tr>                
                 <th>Produto</th>
-                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
-                    <th>Ações</th>
-                {% endif %}
+                <th>Ações</th>
             </tr>
             
             {% for produto in tecnologias %}
@@ -65,22 +62,23 @@
 
                     {{ produto.produto }} - R$ {{ produto.preco }}
                 </td>
-                {% if perms.categorias.change_produto or perms.categorias.delete_produto %}
-                    <td>
-                        <!-- Exibe o botão Editar apenas para gerente e superusuário. -->
-                        {% if perms.categorias.change_produto %}
-                            <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
-                        {% endif %}
-                        <!-- Exibe o botão Excluir apenas para gerente e superusuário. -->
-                        {% if perms.categorias.delete_produto %}
-                            <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
-                        {% endif %}
-                    </td>
-                {% endif %}
+                <td>
+                    <a class="btn btn-sm btn-success" href="{% url 'cart_add' produto.id %}">
+                        Adicionar ao carrinho
+                    </a>
+                    <!-- Exibe o botão Editar apenas para gerente e superusuário. -->
+                    {% if perms.categorias.change_produto %}
+                        <a class="btn btn-sm btn-warning" href="{% url 'produto_update' produto.pk %}">Editar</a>
+                    {% endif %}
+                    <!-- Exibe o botão Excluir apenas para gerente e superusuário. -->
+                    {% if perms.categorias.delete_produto %}
+                        <a class="btn btn-sm btn-danger" href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+                    {% endif %}
+                </td>
             </tr>    
         {% empty %}
         <tr>
-            <td {% if perms.categorias.change_produto or perms.categorias.delete_produto %}colspan="2"{% endif %}>Nenhum produto da categoria tecnologia encontrado.</td>
+            <td colspan="2">Nenhum produto da categoria tecnologia encontrado.</td>
         </tr>
         {% endfor %}
         </table>

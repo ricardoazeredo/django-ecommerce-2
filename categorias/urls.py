@@ -22,4 +22,6 @@ from categorias import views  # Passo 2: importa as views do app categorias.
 
 urlpatterns = [  # Passo 3: lista todas as URLs do app categorias.
     path("", views.home, name="categorias"),  # Passo 4: mantém a listagem pública de categorias.
+    path("carrinho/adicionar/<int:produto_id>/", views.cart_add, name="cart_add"),
+    path("carrinho/remover/<int:produto_id>/", views.remover_carrinho, name="remover_carrinho"),
 ]

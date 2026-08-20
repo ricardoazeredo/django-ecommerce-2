@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Compra finalizada{% endblock %}
+
+{% block content %}
+    <h1>Compra finalizada</h1>
+    <p>Sua compra foi concluída com sucesso.</p>
+
+    <a class="btn btn-primary" href="{% url 'home_produtos' %}">
+        Voltar para loja
+    </a>
+{% endblock %}

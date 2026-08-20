@@ -4,11 +4,11 @@
         <ul class="menu">
             <li><a href="{% url 'home_produtos' %}">Loja</a></li>
             <li><a href="{% url 'categorias' %}">Categorias</a></li>
+            <li><a href="{% url 'detalhe_carrinho' %}">Carrinho ({{ carrinho_items_count|default:0 }})</a></li>
             {% if  user.is_authenticated %}
                 {% if perms.cliente.cliente_view %}
                     <li><a href="{% url 'clientes' %}">Clientes</a></li>
                 {% endif %}
-                
                 <!-- Passo 1: mostra o menu de produtos apenas para usuários com permissão nativa view_produto. -->
                 {% if perms.categorias.view_produto %}
                     <!-- Passo 2: envia atendente, gerente e superusuário para o CRUD nativo de produtos. -->

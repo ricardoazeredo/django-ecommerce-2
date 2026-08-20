@@ -1,4 +1,6 @@
 # loja/views.py
+from decimal import Decimal
+
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
@@ -105,3 +107,55 @@ class ProdutoDeleteView(ProdutoPermissaoMixin, DeleteView):  # Passo 25: cria a 
     template_name = "loja/produto_confirm_delete.html"  # Passo 27: define o template de confirmação dentro do app loja.
     permission_required = "categorias.delete_produto"  # Passo 28: permite exclusão apenas para gerente e superusuário.
     success_url = reverse_lazy("produto_list")  # Passo 29: após excluir, volta para a lista.
+
+
+def montar_contexto_carrinho(request):
+    carrinho = request.session.get('carrinho', {})
+    produtos_carrinho = []
+    total = 0
+
+    for produto_id, item in carrinho.items():
+        produto = Produto.objects.get(id=produto_id)
+        quantidade = item['quantidade']
+        preco = Decimal(item['preco'])
+        subtotal = quantidade * preco
+        total += subtotal
+
+        produtos_carrinho.append({
+            'produto': produto,
+            'quantidade': quantidade,
+            'preco': preco,
+            'subtotal': subtotal
+        })
+
+    return {
+        'produtos_carrinho': produtos_carrinho,
+        'total': total
+    }
+
+
+def detalhe_carrinho(request):
+    contexto = montar_contexto_carrinho(request)
+    return render(request, 'loja/detalhe_carrinho.html', contexto)
+
+
+def checkout(request):
+    contexto = montar_contexto_carrinho(request)
+    return render(request, 'loja/checkout.html', contexto)
+
+
+def checkout_complete(request):
+    # Processamento do pagamento ou criação de registro...
+    
+    # Remove as chaves de compra da sessão
+    if 'carrinho' in request.session:
+        del request.session['carrinho']
+    
+    if 'carrinho_items_count' in request.session:
+        del request.session['carrinho_items_count']
+        
+    if 'guest_info' in request.session:
+        del request.session['guest_info']
+
+    request.session.modified = True
+    return render(request, 'loja/checkout_success.html')
