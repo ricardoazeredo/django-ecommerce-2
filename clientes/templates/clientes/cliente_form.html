@@ -6,9 +6,22 @@
 <section class="mt-4">
     <h1>{% if object %}Editar cliente{% else %}Cadastrar cliente{% endif %}</h1>
 
-    <form method="post" class="mt-3">
+    <form method="post" class="mt-3" data-cep-url-template="{% url 'consulta_cep' '00000000' %}">
         {% csrf_token %}
-        {{ form.as_p }}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.name == "cep" %}
+                    <div id="cep-feedback" class="form-text" aria-live="polite"></div>
+                {% endif %}
+                {% if field.help_text %}
+                    <div class="form-text">{{ field.help_text }}</div>
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
         <button type="submit" class="btn btn-success">Salvar</button>
         <a class="btn btn-secondary" href="{% url 'clientes' %}">Cancelar</a>
     </form>

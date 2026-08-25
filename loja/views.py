@@ -1,15 +1,15 @@
 # loja/views.py
-from decimal import Decimal
+from decimal import Decimal  # Mantém cálculos monetários do carrinho com precisão decimal.
 
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.shortcuts import render, redirect
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-from django.contrib.auth import login, authenticate, logout
-from django.contrib.auth.decorators import login_required, permission_required
-from .forms import FormularioLoginCliente, ProdutoForm
-from categorias.models import Produto, Categoria
-from clientes.models import Cliente
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin  # Aplicam login e permissões nas views de classe do CRUD.
+from django.shortcuts import render, redirect  # Renderiza templates e redireciona o usuário entre telas.
+from django.urls import reverse_lazy  # Resolve URLs por nome em atributos de classes, como success_url.
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView  # Fornecem as telas genéricas de listar, criar, editar e excluir produtos.
+from django.contrib.auth import login, authenticate, logout  # Controlam autenticação, entrada e saída do usuário.
+from django.contrib.auth.decorators import login_required, permission_required  # Protegem views baseadas em função com login e permissões.
+from .forms import FormularioLoginCliente, ProdutoForm  # Formulários usados no login e no CRUD de produtos.
+from categorias.models import Produto, Categoria  # Produto alimenta loja/carrinho/CRUD; Categoria está importada, mas não é usada diretamente neste arquivo.
+from clientes.models import Cliente  # Busca clientes para compor o contexto da página inicial.
 
 def login_cliente(request):
     # Se o usuário já estiver logado, redireciona para a home
