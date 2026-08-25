@@ -28,6 +28,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['https://django-ecommerce-2-gt5o.onrender.com','*']
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://django-ecommerce-2-gt5o.onrender.com',
+]
 
 # Application definition
 
