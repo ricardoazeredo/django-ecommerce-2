@@ -17,20 +17,42 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def load_env_file(path):
+    if not path.exists():
+        return
+
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+
+        key, value = line.split('=', 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+load_env_file(BASE_DIR / '.env')
+
+
+def env_bool(name, default=False):
+    return os.getenv(name, str(default)).lower() in ('1', 'true', 'yes', 'on')
+
+
+def env_list(name, default=''):
+    return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-+it9fp%&lz($a$_si0@pif#!*tjw5#&ku4a+l0f_^*09jmqbug'
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-+it9fp%&lz($a$_si0@pif#!*tjw5#&ku4a+l0f_^*09jmqbug')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env_bool('DEBUG', True)
 
-ALLOWED_HOSTS = ['https://django-ecommerce-2-gt5o.onrender.com','*']
+ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1,django-ecommerce-2-gt5o.onrender.com')
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://django-ecommerce-2-gt5o.onrender.com',
-]
+CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', 'https://django-ecommerce-2-gt5o.onrender.com')
 
 # Application definition
 
