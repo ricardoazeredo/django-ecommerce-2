@@ -50,9 +50,9 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-+it9fp%&lz($a$_si0@pif#!*t
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env_bool('DEBUG', True)
 
-ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1,django-ecommerce-2-gt5o.onrender.com')
+ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1,https://django-ecommerce-ty1z.onrender.com/')
 
-CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', 'https://django-ecommerce-2-gt5o.onrender.com')
+CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', 'https://django-ecommerce-ty1z.onrender.com/')
 
 # Application definition
 
